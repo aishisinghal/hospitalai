@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hospital AI | Patient Intake</title>
+    <title>Careflow | Patient Intake Demo</title>
     <style>
         * { box-sizing: border-box; }
 
@@ -145,20 +145,51 @@
             color: #59677d;
             font-size: 13px;
         }
+
+        /* Refined intake workspace */
+        :root { color-scheme: light; --ink: #17324d; --muted: #61758a; --line: #dbe6ec; --teal: #087e83; }
+        body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: #f2f7f7; color: var(--ink); }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px max(5vw, calc((100vw - 1200px) / 2)); background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
+        header h1 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 20px; letter-spacing: -.04em; }
+        header h1::before { content: "+"; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: white; background: var(--teal); font-size: 25px; }
+        header p { margin: 0; color: var(--muted); font-size: 14px; }
+        header a { color: var(--teal); font-weight: 700; text-decoration: none; }
+        main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 24px; max-width: 1200px; margin: 38px auto; padding: 0 24px; }
+        .card { padding: clamp(22px, 4vw, 42px); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 14px 40px #183b4d0a; }
+        h2 { margin-bottom: 8px; font-size: clamp(28px, 3vw, 38px); letter-spacing: -.04em; }
+        .note { color: var(--muted); }
+        label { font-size: 14px; }
+        input, textarea, select { border-color: #cbd9df; border-radius: 10px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px #087e831c; }
+        button { border-radius: 10px; background: var(--teal); font-weight: 700; transition: transform .15s, background .15s; }
+        button:hover { background: #066b70; transform: translateY(-1px); }
+        .secondary-button { background: #315d74; }
+        .voice-box, .upload-box { border: 1px solid var(--line); border-radius: 14px; background: #f7fbfb; }
+        .side-panel { position: sticky; top: 24px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 14px 40px #183b4d0a; }
+        .side-panel h3 { margin: 0 0 18px; font-size: 18px; }
+        .side-step { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid #edf2f4; }
+        .side-step b { display: grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: #e5f4f2; color: var(--teal); }
+        .side-step strong { display: block; margin: 2px 0 4px; font-size: 14px; }
+        .side-step span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+        .side-panel .warning { background: #fff8e8; }
+        footer { color: var(--muted); }
+        @media (max-width: 820px) { main { grid-template-columns: 1fr; margin: 24px auto; } .side-panel { position: static; order: -1; } header { padding: 16px 20px; } }
+        @media (max-width: 520px) { header { align-items: flex-start; flex-wrap: wrap; } header p { order: 3; flex-basis: 100%; } main { padding: 0 14px; } .card { padding: 22px 18px; } }
     </style>
 </head>
 <body>
     <header>
-        <h1>Hospital AI</h1>
-        <p>Patient Intake & History Assistant</p>
+        <h1>Careflow</h1>
+        <p>Patient intake · Local demo workspace</p>
+        <a href="/doctor">Clinician dashboard →</a>
     </header>
 
     <main>
         <section class="card">
-            <h2>Patient Registration</h2>
+            <h2>Tell us how we can help</h2>
             <p class="note">
-                Enter your details and describe what brought you to the hospital.
-                Please do not enter real patient information during development.
+                Share a few details before your visit. You can type, speak, or add a document.
+                Please use fictional information in this development demo.
             </p>
 
             <form id="intakeForm">
@@ -290,6 +321,13 @@
 
             <div id="result" role="status" aria-live="polite"></div>
         </section>
+        <aside class="side-panel" aria-label="Intake steps">
+            <h3>A simple, guided intake</h3>
+            <div class="side-step"><b>1</b><div><strong>Your details</strong><span>Add a name, age, and preferred language.</span></div></div>
+            <div class="side-step"><b>2</b><div><strong>Describe your concern</strong><span>Type a note or record Hindi, English, or Hinglish speech.</span></div></div>
+            <div class="side-step"><b>3</b><div><strong>Review and submit</strong><span>Check any transcript or document text before saving.</span></div></div>
+            <div class="warning">This demo does not provide medical advice. AI generated text must be reviewed by a clinician.</div>
+        </aside>
     </main>
 
     <footer>
